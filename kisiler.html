@@ -184,6 +184,54 @@ body:has(#workspace:not(.hidden)) .shell>.bottom{display:none}
 @media(max-width:350px){#starter-sheet .g32-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){#starter-sheet .g32-grid button:active{transform:none}}
 
+
+/* Günlük 3.3 — unified expression library and message controls. */
+.chat-day{align-self:center;display:flex;align-items:center;gap:9px;max-width:100%;margin:8px 0 3px;color:var(--chat-ink);font-size:11px;font-weight:750;letter-spacing:.15px}
+.chat-day:before,.chat-day:after{content:"";height:1px;width:22px;background:var(--chat-border)}
+.chat-day span{border:1px solid var(--chat-border);background:var(--chat-card);border-radius:999px;padding:6px 12px}
+.message-row{display:flex;gap:5px;align-items:flex-end;width:100%;min-width:0}
+.message-row.mine{justify-content:flex-end}
+.message-row .bubble{align-self:auto;min-width:0;max-width:calc(100% - 49px);margin:0}
+.chat-stream .bubble .time:not(.view-countdown){display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;color:var(--chat-ink);opacity:.78;font-size:11px;line-height:1.35;font-variant-numeric:tabular-nums;white-space:normal;margin-top:9px}
+.message-more{border:1px solid transparent;border-radius:50%;width:44px;height:44px;flex:0 0 44px;background:transparent;color:var(--chat-muted);font-weight:900;font-size:19px;line-height:1;display:grid;place-items:center;touch-action:manipulation}
+.message-more:hover,.message-more:focus-visible{background:var(--chat-card);border-color:var(--chat-border);color:var(--chat-ink)}
+.message-row.mine .message-more{order:-1}
+#starter-sheet.g3-drawer{padding:0;max-height:min(465px,54dvh);border-radius:20px;background:var(--chat-card);border:1px solid var(--chat-border);box-shadow:0 -5px 26px #0002;color:var(--chat-ink);scrollbar-color:var(--chat-border) transparent}
+.g33-drawer-header{position:sticky;top:0;z-index:5;padding:12px 12px 8px;background:var(--chat-card);border-bottom:1px solid var(--chat-border)}
+.g33-drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.g33-drawer-heading strong{font-size:16px;letter-spacing:-.4px}
+#starter-sheet .g33-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--chat-border);border-radius:50%;font-size:21px;line-height:1;background:var(--chat-bg);color:var(--chat-ink)}
+#starter-sheet .g33-search{display:block;width:100%;border:1px solid var(--chat-border);border-radius:12px;background:var(--chat-bg);padding:9px 12px;color:var(--chat-ink);font-size:14px;outline:none}
+#starter-sheet .g33-search:focus{border-color:var(--chat-accent)}
+.g33-jumps{display:flex;gap:6px;overflow:auto;scrollbar-width:none;margin-top:8px;padding-bottom:2px}
+.g33-jumps::-webkit-scrollbar{display:none}
+#starter-sheet .g33-jumps button{white-space:nowrap;flex:0 0 auto;padding:7px 10px;border:1px solid var(--chat-border);border-radius:999px;background:var(--chat-bg);color:var(--chat-ink);font-size:11px;font-weight:700}
+#starter-sheet .g33-jumps button:active{background:var(--chat-accent);color:var(--chat-bg)}
+.g33-sections{padding:3px 10px 14px}
+.g33-section{scroll-margin-top:124px;padding:9px 0 11px;border-bottom:1px solid var(--chat-border)}
+.g33-section:last-child{border:0}
+.g33-section h3{margin:0 0 7px 4px;color:var(--chat-ink);font-size:12px;font-weight:750;letter-spacing:.15px}
+#starter-sheet .g33-section .g32-grid{gap:5px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#starter-sheet .g33-section .g32-grid button{background:color-mix(in srgb,var(--chat-bg) 76%,transparent);border:1px solid color-mix(in srgb,var(--chat-border) 75%,transparent);padding:4px;border-radius:12px;transition:transform .12s,background .12s}
+#starter-sheet .g33-section .g32-grid button:active{background:color-mix(in srgb,var(--chat-accent) 35%,var(--chat-bg));transform:scale(.94)}
+#starter-sheet .g33-section .g3-actions{gap:7px}
+#starter-sheet .g33-section .g3-actions button{background:var(--chat-bg);color:var(--chat-ink);border:1px solid var(--chat-border);border-radius:13px;min-height:44px;line-height:1.4;font-size:12px}
+#starter-sheet .g33-section .g3-actions button .g3-art{display:block;margin:0 auto 5px}
+.g33-no-results{padding:24px 9px;color:var(--chat-muted);text-align:center;font-size:13px}
+.g33-overlay{position:absolute;inset:0;z-index:60;background:#0007;display:flex;align-items:flex-end;justify-content:center;padding:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.g33-modal{width:100%;max-width:510px;max-height:80dvh;overflow:auto;background:var(--chat-card);color:var(--chat-ink);border:1px solid var(--chat-border);border-radius:23px;padding:17px;box-shadow:0 12px 52px #0005}
+.g33-modal-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.g33-modal-header strong{font-size:17px}.g33-modal-header button{border:0;background:transparent;color:var(--chat-ink);font-size:24px;width:36px;height:36px}
+.g33-modal .g33-option{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1px solid var(--chat-border);border-radius:14px;padding:12px;margin-top:8px;background:var(--chat-bg);color:var(--chat-ink);font-size:14px;font-weight:700}
+.g33-option small{display:block;font-size:11px;font-weight:400;color:var(--chat-muted);margin-top:3px;line-height:1.4}
+.g33-option .mark{display:grid;place-items:center;width:28px;font-size:23px;flex:0 0 28px;color:var(--chat-accent)}
+.g33-modal textarea{width:100%;min-height:115px;resize:vertical;max-height:35dvh;font-family:inherit;font-size:14px;line-height:1.5;padding:12px;background:var(--chat-bg);color:var(--chat-ink);border:1px solid var(--chat-border);border-radius:13px}
+.g33-modal .hint{color:var(--chat-muted);margin:10px 0}
+.g33-modal .g33-confirm{display:flex;gap:8px;margin-top:12px}
+.g33-confirm button{flex:1;min-height:44px;border-radius:12px;border:1px solid var(--chat-border);background:var(--chat-bg);color:var(--chat-ink);font-weight:700}
+.g33-confirm button.primary{background:var(--chat-accent);color:var(--chat-bg);border-color:var(--chat-accent)}
+@media(max-width:350px){#starter-sheet .g33-section .g32-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){#starter-sheet .g33-section .g32-grid button{transition:none}}
 </style>
 </head>
 <body>
@@ -289,15 +337,22 @@ body:has(#workspace:not(.hidden)) .shell>.bottom{display:none}
  <div class="chat-pin-rail" id="chat-pin-rail" aria-label="Mesaja ilham veren küçük notlar"></div>
  <div class="chat-stream chatbox" id="chat-list" aria-label="Mesajlar"></div>
  <div class="chat-compose-panel">
-  <div id="starter-sheet" class="starter-sheet g3-drawer hidden" aria-label="Konuşma başlatıcıları"></div>
+  <div id="starter-sheet" class="starter-sheet g3-drawer hidden" aria-label="İfadeler ve sohbet araçları"></div>
   <div id="photo-preview" class="photo-preview hidden"><img id="photo-preview-img" alt="Gönderilecek fotoğraf önizlemesi"><div class="photo-actions"><span style="font-size:12px;color:var(--chat-muted)">Tek kullanımlık şifreli fotoğraf</span><button type="button" id="photo-send">Fotoğrafı gönder</button><button type="button" id="photo-cancel">Vazgeç</button></div></div>
   <form id="send-form"><div class="compose"><button id="starter-trigger" type="button" aria-label="İfadeler ve sohbet kartları" title="İfadeler ve sohbet kartları" aria-expanded="false">♡</button><button id="photo-trigger" type="button" aria-label="Tek kullanımlık fotoğraf" title="Fotoğraf">＋</button><input id="message-input" type="text" maxlength="1900" autocomplete="off" placeholder="Mesajını yaz…" required><button class="send" type="submit" id="send-button" aria-label="Mesaj gönder">➤</button></div></form>
   <input id="photo-input" type="file" accept="image/*" class="hidden" aria-label="Fotoğraf seç">
   <div class="notice status hidden" id="chat-status" role="status"></div>
  </div>
+ <div id="message-action-overlay" class="g33-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="message-action-title">
+  <div class="g33-modal"><div class="g33-modal-header"><strong id="message-action-title">Mesaj seçenekleri</strong><button type="button" id="message-action-close" aria-label="Kapat">×</button></div>
+   <div id="message-action-menu"></div>
+   <form id="message-edit-form" class="hidden"><label for="message-edit-input" class="hint">Yeni mesaj</label><textarea id="message-edit-input" maxlength="1900" autocomplete="off" required></textarea><p class="hint">Yalnızca açılmamış metinler düzenlenebilir. Önceki içerik yeniden gönderilmez.</p><div class="g33-confirm"><button type="button" id="message-edit-cancel">Vazgeç</button><button class="primary" type="submit" id="message-edit-save">Kaydet</button></div></form>
+   <p id="message-action-status" class="hint hidden" role="status"></p>
+  </div>
+ </div>
 </section>
 <div id="global-status" class="notice status hidden" role="alert"></div>
-<p class="bottom">Günlük · v3.2.1</p>
+<p class="bottom">Günlük · v3.3.0</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0" crossorigin="anonymous"></script>
 <script>
@@ -309,6 +364,7 @@ const enc=new TextEncoder(),dec=new TextDecoder();
 let db=null,user=null,accountId=null,profile=null,privateKey=null,people=[],contacts=[],currentContact=null;
 let poll=null,channel=null,openTimer=null,openTick=null,activeOpen=null,activeOpenOwn=false,openedButton=null,opening=false,unlocked=false,epoch=0,refreshing=false,contactRefreshing=false,lastActivity=Date.now(),idleWatcher=null,deviceWatcher=null,bioEntries=[],bioPending=null,bioCompatMode=false;
 let customPins=[],pinRotation=0,pendingSnippet='',pendingPhoto=null,sendingV20=false,editingPin=-1;
+let actionMessage=null,editTarget=null,actionBusy=false,actionRevision=0,actionTimer=null;
 // iOS/Android photo choosers may background the browser briefly. Grant ONLY that native picker a bounded pause.
 let photoPickerActive=false,photoPickerStarted=0,photoPickerTimer=null,photoPickerReturnTimer=null;
 const PHOTO_PICKER_GRACE_MS=120000;
@@ -354,7 +410,7 @@ function dismissOpened(){
    if(preview)preview.textContent=openedButton.dataset.mediaKind==='photo'?'▧ Fotoğraf · Görmek için dokun':'🔒 Gönderildi · Görmek için dokun';
    openedButton.querySelector('.view-countdown')?.remove();
    openedButton.disabled=false;
-  }else{openedButton.replaceChildren();openedButton.remove()}
+  }else{openedButton.replaceChildren();(openedButton.closest('.message-row')||openedButton).remove()}
   openedButton=null;
  }
 }
@@ -474,45 +530,136 @@ const row=document.createElement('div');row.className='row person';row.append(pe
 }catch(e){info('#contacts-status',err(e),true)}};
 async function acceptContact(id,btn){btn.disabled=true;try{const {data,error}=await db.from('gunluk_contacts').update({status:'accepted'}).eq('id',id).eq('recipient_id',accountId).select('id');if(error)throw error;if(data?.length!==1)throw Error('İstek artık mevcut değil.');await refreshContacts();switchTab('people')}catch(e){info('#contacts-status',err(e),true)}finally{btn.disabled=false}}
 async function declineContact(id,btn){btn.disabled=true;try{const {error}=await db.from('gunluk_contacts').update({status:'declined'}).eq('id',id).eq('recipient_id',accountId);if(error)throw error;await refreshContacts()}catch(e){info('#contacts-status',err(e),true)}finally{btn.disabled=false}}
-async function openConversation(peer){epoch++;hideOpened();opening=false;currentContact=peer;document.body.classList.add('chat-active');setChatTheme(readChatTheme(peer.id),false);renderChatPins();visible('#workspace',false);visible('#conversation');$('#chat-name').textContent=peer.display_name;$('#chat-handle').textContent='@'+peer.username;$('#chat-avatar').textContent=(peer.display_name||peer.username)[0].toLocaleUpperCase('tr-TR');clearInfo('#chat-status');if(pendingSnippet){$('#message-input').value=pendingSnippet;pendingSnippet='';}await refreshMessages()}
+async function openConversation(peer){closeMessageAction(false);epoch++;hideOpened();opening=false;currentContact=peer;document.body.classList.add('chat-active');setChatTheme(readChatTheme(peer.id),false);renderChatPins();visible('#workspace',false);visible('#conversation');$('#chat-name').textContent=peer.display_name;$('#chat-handle').textContent='@'+peer.username;$('#chat-avatar').textContent=(peer.display_name||peer.username)[0].toLocaleUpperCase('tr-TR');clearInfo('#chat-status');if(pendingSnippet){$('#message-input').value=pendingSnippet;pendingSnippet='';}await refreshMessages()}
 $('#back-people').onclick=closeConversation;
 $('#verify-contact').onclick=async()=>{if(!currentContact)return;try{const id=await fingerprint(currentContact.public_jwk);const mine=await fingerprint(profile.public_jwk);info('#chat-status','Senin kodun: '+mine+' | '+currentContact.display_name+' kodu: '+id+'. Karşı tarafta bu iki kodun ters sırada aynı olduğunu doğrulayın.')}catch(e){info('#chat-status','Kod oluşturulamadı.',true)}};
+
+function messageDay(value){const d=new Date(value);return Number.isNaN(d.getTime())?'Tarih bilinmiyor':d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});}
+function messageClock(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});}
+function hiddenMessageKey(){return 'gunluk-v33-hidden:'+accountId;}
+function readHiddenMessages(){try{const now=Date.now();const raw=JSON.parse(localStorage.getItem(hiddenMessageKey())||'{}');if(!raw||typeof raw!=='object'||Array.isArray(raw))return {};return Object.fromEntries(Object.entries(raw).filter(([id,t])=>typeof t==='number'&&t>now&&/^[0-9a-f-]{36}$/i.test(id)));}catch{return {};}}
+function isLocallyHidden(id){return Object.prototype.hasOwnProperty.call(readHiddenMessages(),id);}
+function hideMessageOnDevice(id){const entries=readHiddenMessages();entries[id]=Date.now()+8*86400000;localStorage.setItem(hiddenMessageKey(),JSON.stringify(entries));}
+function closeMessageAction(refresh=true){
+ actionRevision++;if(actionTimer){clearTimeout(actionTimer);actionTimer=null;}actionMessage=null;editTarget=null;actionBusy=false;
+ $('#message-edit-input').value='';$('#message-edit-save').disabled=false;
+ $('#message-action-menu').replaceChildren();visible('#message-edit-form',false);visible('#message-action-menu',true);clearInfo('#message-action-status');visible('#message-action-overlay',false);
+ if(refresh&&unlocked&&currentContact)refreshMessages();
+}
+function messageOption(icon,title,description,run){const b=document.createElement('button');b.type='button';b.className='g33-option';const mark=document.createElement('span');mark.className='mark';mark.textContent=icon;mark.setAttribute('aria-hidden','true');const content=document.createElement('span');content.textContent=title;const detail=document.createElement('small');detail.textContent=description;content.append(detail);b.append(mark,content);b.onclick=run;return b;}
+function showMessageAction(m){
+ if(!unlocked||!currentContact||opening||actionBusy||document.hidden)return;
+ if(activeOpen){const wasIncoming=!activeOpenOwn&&activeOpen===m.id;dismissOpened();if(wasIncoming){refreshMessages();return;}}
+ closeMessageAction(false);actionMessage=m;$('#message-action-title').textContent='Mesaj seçenekleri';
+ const menu=$('#message-action-menu'),own=m.sender_id===accountId;
+ if(own&&m.payload?.v===2&&(!m.payload.kind||m.payload.kind==='text'))menu.append(messageOption('✎','Düzenle','Karşı taraf açmadıysa metni değiştir.',()=>beginMessageEdit(m)));
+ if(own)menu.append(messageOption('↶','Gönderimi geri al','Açılmamış mesajı iki taraftan kaldır.',()=>confirmMessageAction(m,'recall')));
+ menu.append(messageOption('×','Benden sil','Sadece bu cihazdaki görünümü kaldır.',()=>confirmMessageAction(m,'hide')));
+ visible('#message-edit-form',false);visible('#message-action-menu',true);visible('#message-action-overlay');
+ $('#message-action-close').focus();
+}
+function confirmMessageAction(m,kind){
+ if(actionBusy||!actionMessage||m.id!==actionMessage.id)return;
+ const menu=$('#message-action-menu');menu.replaceChildren();$('#message-action-title').textContent=kind==='recall'?'Gönderimi geri al?':'Bu cihazdan sil?';
+ const hint=document.createElement('p');hint.className='hint';hint.textContent=kind==='recall'?'Mesaj henüz açılmadıysa iki taraftan kaldırılır. Daha önce görülen içerik geri alınamaz.':'Mesaj bu cihazda gizlenir. Karşı tarafın mesajı değişmez.';menu.append(hint);
+ const actions=document.createElement('div');actions.className='g33-confirm';
+ const no=document.createElement('button');no.type='button';no.textContent='Vazgeç';no.onclick=()=>showMessageAction(m);
+ const yes=document.createElement('button');yes.type='button';yes.className='primary';yes.textContent=kind==='recall'?'Geri al':'Sil';yes.onclick=()=>doMessageAction(m,kind,yes);actions.append(no,yes);menu.append(actions);
+}
+async function doMessageAction(m,kind,button){
+ if(!unlocked||!currentContact||!actionMessage||actionBusy||m.id!==actionMessage.id)return;
+ const rev=epoch,request=actionRevision;actionBusy=true;button.disabled=true;
+ try{
+  if(kind==='recall'){if(m.sender_id!==accountId)throw Error('Yalnızca kendi gönderini geri alabilirsin.');
+   const r=await db.from('gunluk_direct_messages').delete().eq('id',m.id).eq('sender_id',accountId).eq('recipient_id',currentContact.id).select('id');
+   if(r.error)throw r.error;if(r.data?.length!==1)throw Error('Mesaj artık açılmış, silinmiş veya süresi dolmuş.');
+  }else if(kind==='hide'){hideMessageOnDevice(m.id);}else throw Error('Geçersiz işlem.');
+  if(epoch!==rev||actionRevision!==request)return;
+  closeMessageAction(false);document.querySelectorAll('.message-row').forEach(row=>{if(row.dataset.messageId===m.id)row.remove()});info('#chat-status',kind==='recall'?'Gönderim geri alındı.':'Mesaj bu cihazdan kaldırıldı.');refreshMessages();
+ }catch(e){if(epoch===rev&&actionRevision===request)info('#message-action-status',err(e),true)}
+ finally{if(epoch===rev&&actionRevision===request){actionBusy=false;button.disabled=false;}}
+}
+async function beginMessageEdit(m){
+ if(actionBusy||!unlocked||!currentContact||!privateKey||m.sender_id!==accountId||actionMessage?.id!==m.id)return;
+ const rev=epoch,request=actionRevision,peer=currentContact;actionBusy=true;
+ try{
+  const r=await db.from('gunluk_direct_messages').select('id,sender_id,recipient_id,payload,edited_at').eq('id',m.id).eq('sender_id',accountId).eq('recipient_id',peer.id).maybeSingle();
+  if(r.error)throw r.error;if(!r.data)throw Error('Mesaj artık düzenlenemez.');
+  if(r.data.payload?.v!==2||r.data.payload?.kind&&r.data.payload.kind!=='text')throw Error('Sadece yazılı mesajlar düzenlenebilir.');
+  if(epoch!==rev||actionRevision!==request||!unlocked||document.hidden)return;
+  const plain=await openPacket(r.data.payload,accountId,peer.id,peer);
+  if(epoch!==rev||actionRevision!==request||!unlocked||document.hidden)return;
+  if(plain.startsWith(PHOTO_MARK)||/\n\[G3:(emoji|effect):\d{1,2}\]$/.test(plain))throw Error('İfade ve fotoğraflar düzenlenemez; geri alıp yeniden gönderebilirsin.');
+  editTarget=r.data;$('#message-action-title').textContent='Mesajı düzenle';$('#message-edit-input').value=plain;
+  visible('#message-action-menu',false);visible('#message-edit-form',true);clearInfo('#message-action-status');$('#message-edit-input').focus();
+  actionTimer=setTimeout(()=>closeMessageAction(),60000);
+ }catch(e){if(epoch===rev&&actionRevision===request)info('#message-action-status',err(e),true)}
+ finally{if(epoch===rev&&actionRevision===request)actionBusy=false;}
+}
+$('#message-action-close').onclick=()=>closeMessageAction();
+$('#message-edit-cancel').onclick=()=>closeMessageAction();
+$('#message-action-overlay').onclick=e=>{if(e.target===$('#message-action-overlay'))closeMessageAction();};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&actionMessage)closeMessageAction();});
+$('#message-edit-form').onsubmit=async e=>{
+ e.preventDefault();if(actionBusy||!editTarget||!unlocked||!currentContact||document.hidden)return;
+ const v=$('#message-edit-input').value.trim(),target=editTarget,peer=currentContact,rev=epoch,request=actionRevision;
+ if(!v||v.length>1900){info('#message-action-status','1–1900 karakterlik mesaj yaz.',true);return;}
+ actionBusy=true;$('#message-edit-save').disabled=true;
+ try{
+  const pkt=await seal(v,peer);
+  if(epoch!==rev||request!==actionRevision||!unlocked||document.hidden)return;
+  const r=await db.from('gunluk_direct_messages').update({payload:pkt}).eq('id',target.id).eq('sender_id',accountId).eq('recipient_id',peer.id).eq('payload->>salt',target.payload.salt).eq('payload->>iv',target.payload.iv).select('id,edited_at');
+  if(r.error)throw r.error;if(r.data?.length!==1)throw Error('Mesaj açıldı, geri alındı veya başka cihazda düzenlendi.');
+  if(epoch!==rev||request!==actionRevision)return;
+  closeMessageAction(false);info('#chat-status','Mesaj düzenlendi.');refreshMessages();
+ }catch(e){if(epoch===rev&&request===actionRevision)info('#message-action-status',err(e),true)}
+ finally{if(epoch===rev&&request===actionRevision){actionBusy=false;$('#message-edit-save').disabled=false;}}
+};
+
 async function refreshMessages(){
- if(!currentContact||!unlocked||refreshing||opening||activeOpen||document.hidden)return;
+ if(!currentContact||!unlocked||refreshing||opening||activeOpen||actionMessage||document.hidden)return;
  refreshing=true;const peer=currentContact,revision=epoch;
  try{
   const q='and(sender_id.eq.'+accountId+',recipient_id.eq.'+peer.id+'),and(sender_id.eq.'+peer.id+',recipient_id.eq.'+accountId+')';
-  const {data,error}=await db.from('gunluk_direct_messages').select('id,sender_id,recipient_id,payload,created_at').or(q).order('created_at',{ascending:true}).limit(80);
+  const {data,error}=await db.from('gunluk_direct_messages').select('id,sender_id,recipient_id,payload,created_at,edited_at').or(q).order('created_at',{ascending:false}).limit(80);
   if(error)throw error;
-  if(revision!==epoch||opening||activeOpen||currentContact?.id!==peer.id)return;
+  if(revision!==epoch||opening||activeOpen||actionMessage||currentContact?.id!==peer.id)return;
   const delivered=(data||[]).filter(m=>m.recipient_id===accountId).map(m=>m.id);
   if(delivered.length)void Promise.resolve(db.rpc('gunluk_mark_delivered',{p_ids:delivered})).catch(()=>{});
   // Receipts store no content and remain briefly visible after a message is consumed.
   let receipts=[];
   const rr=await db.from('gunluk_message_receipts').select('id,created_at,delivered_at,opened_at').eq('sender_id',accountId).eq('recipient_id',peer.id).order('created_at',{ascending:false}).limit(80);
   if(!rr.error)receipts=rr.data||[];
-  if(revision!==epoch||opening||activeOpen||currentContact?.id!==peer.id)return;
+  if(revision!==epoch||opening||activeOpen||actionMessage||currentContact?.id!==peer.id)return;
   const receiptById=new Map(receipts.map(r=>[r.id,r]));
   const present=new Set((data||[]).map(m=>m.id));
   const items=(data||[]).map(m=>({kind:'message',date:m.created_at,m}));
   for(const r of receipts){if(r.opened_at&&!present.has(r.id)&&Date.now()-new Date(r.opened_at).getTime()<30000)items.push({kind:'opened',date:r.created_at,r});}
   items.sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const hidden=readHiddenMessages();const shown=items.filter(item=>!Object.prototype.hasOwnProperty.call(hidden,item.kind==='message'?item.m.id:item.r.id));
   const root=$('#chat-list');const bottom=root.scrollHeight-root.scrollTop-root.clientHeight<100;
   root.replaceChildren();
-  if(!items.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Henüz mesaj yok. Bir merhaba yeter ♡';root.append(empty);}
-  for(const item of items){
+  if(!shown.length){const empty=document.createElement('div');empty.className='empty';empty.textContent='Henüz mesaj yok. Bir merhaba yeter ♡';root.append(empty);}
+  let lastDay='';
+  for(const item of shown){
+   const day=messageDay(item.date);
+   if(day!==lastDay){const d=document.createElement('div');d.className='chat-day';const tag=document.createElement('span');tag.textContent=day;d.append(tag);root.append(d);lastDay=day;}
    if(item.kind==='opened'){
-    const b=document.createElement('div');b.className='bubble mine';b.style.opacity='.7';
-    b.textContent='✓✓ Açıldı';const clock=document.createElement('small');clock.className='time';clock.textContent=new Date(item.r.opened_at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});b.append(clock);root.append(b);setTimeout(()=>b.remove(),Math.max(0,30000-(Date.now()-new Date(item.r.opened_at).getTime())));continue;
+    const b=document.createElement('div');b.className='bubble mine';b.style.opacity='.85';
+    b.textContent='✓✓ Açıldı';const clock=document.createElement('small');clock.className='time';clock.textContent=messageClock(item.r.opened_at);b.append(clock);root.append(b);setTimeout(()=>b.remove(),Math.max(0,30000-(Date.now()-new Date(item.r.opened_at).getTime())));continue;
    }
    const m=item.m,own=m.sender_id===accountId,isPhoto=m.payload?.kind==='photo';
+   const row=document.createElement('div');row.className='message-row'+(own?' mine':'');row.dataset.messageId=m.id;
    const b=document.createElement('button');b.type='button';b.className='bubble'+(own?' mine':'');b.dataset.mediaKind=isPhoto?'photo':'text';
    const span=document.createElement('span');span.className='bubble-text';
    span.textContent=isPhoto?'▧ Tek kullanımlık fotoğraf · Dokun':own?'🔒 Gönderildi · Görmek için dokun':'🔒 Okumak için dokun';
    const time=document.createElement('small');time.className='time';
    const receipt=receiptById.get(m.id);const state=own?(receipt?.opened_at?'✓✓ Açıldı':receipt?.delivered_at?'✓✓ Teslim edildi':'✓ Gönderildi'):'';
-   time.textContent=new Date(m.created_at).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+(state?' · '+state:'');
-   b.append(span,time);b.onclick=()=>readMessage(m,b,span);root.append(b);
+   time.textContent=[messageClock(m.created_at),m.edited_at?'Düzenlendi':'',state].filter(Boolean).join(' · ');
+   time.title=new Date(m.created_at).toLocaleString('tr-TR');
+   b.append(span,time);b.onclick=()=>readMessage(m,b,span);
+   const more=document.createElement('button');more.type='button';more.className='message-more';more.textContent='⋯';more.setAttribute('aria-label','Mesaj seçenekleri');more.onclick=()=>showMessageAction(m);
+   row.append(b,more);root.append(row);
   }
   if(bottom)root.scrollTop=root.scrollHeight;
  }catch(e){if(currentContact?.id===peer.id)info('#chat-status','Mesajlar alınamadı: '+err(e),true);}
@@ -525,21 +672,21 @@ async function readMessage(m,button,text){
  const revision=epoch,peer=currentContact,own=m.sender_id===accountId;
  opening=true;button.disabled=true;
  try{
-  if(own){
-   // A previously rendered sent bubble can be stale: do not reveal a message already consumed by its recipient.
-   const {data,error}=await db.from('gunluk_direct_messages').select('id').eq('id',m.id).eq('sender_id',accountId).eq('recipient_id',peer.id).maybeSingle();
-   if(error)throw error;
-   if(epoch!==revision||document.hidden||!privateKey)return;
-   if(!data){button.remove();throw Error('Mesaj karşı tarafça okunmuş veya süresi dolmuş.');}
-  }
+  // Never reveal an old packet after a concurrent edit or recall.
+  const latest=await db.from('gunluk_direct_messages').select('id,sender_id,recipient_id,payload,created_at,edited_at').eq('id',m.id).maybeSingle();
+  if(latest.error)throw latest.error;
+  if(epoch!==revision||document.hidden||!privateKey)return;
+  if(!latest.data){(button.closest('.message-row')||button).remove();throw Error('Mesaj artık mevcut değil.');}
+  m=latest.data;
+  const stamp=button.querySelector('.time');if(stamp&&m.edited_at&&!stamp.textContent.includes('Düzenlendi'))stamp.textContent+=' · Düzenlendi';
   const plain=await openPacket(m.payload,m.sender_id,m.recipient_id,peer);
   if(epoch!==revision||document.hidden||!privateKey)return;
   if(plain.startsWith(PHOTO_MARK)&&(!/^[A-Za-z0-9+/=]+$/.test(plain.slice(PHOTO_MARK.length))||plain.length>1000000))throw Error('Fotoğraf verisi geçersiz.');
   if(!own){
    // Only the recipient consumes (deletes) the message, never its sender.
-   const {data,error}=await db.from('gunluk_direct_messages').delete().eq('id',m.id).eq('recipient_id',accountId).select('id');
+   const {data,error}=await db.from('gunluk_direct_messages').delete().eq('id',m.id).eq('recipient_id',accountId).eq('payload->>salt',m.payload.salt).eq('payload->>iv',m.payload.iv).select('id');
    if(error)throw error;
-   if(data?.length!==1)throw Error('Mesaj daha önce açılmış veya süresi dolmuş.');
+   if(data?.length!==1)throw Error('Mesaj değişmiş, geri alınmış veya açılmış. Tekrar kontrol et.');
    if(epoch!==revision||document.hidden||!privateKey)return;
   }
   activeOpen=m.id;activeOpenOwn=own;openedButton=button;button.classList.add('open');
@@ -564,13 +711,11 @@ async function sendV20Message(content,kind='text'){
  sendingV20=true;$('#send-button').disabled=true;$('#photo-send').disabled=true;
  try{
   const pkt=await seal(content,peer);
-  if(kind==='photo'){pkt.kind='photo';pkt.v=3;}
+  if(kind==='photo'){pkt.kind='photo';pkt.v=3;}else if(kind==='expression'){pkt.kind='expression';}
   if(epoch!==revision||!currentContact||!unlocked)throw Error('Konuşma kilitlendi.');
   const {error}=await db.from('gunluk_direct_messages').insert({sender_id:accountId,recipient_id:peer.id,payload:pkt});
   if(error)throw error;
-  if(kind==='text')$('#message-input').value='';
-  if(kind==='photo')clearPendingPhoto();
-  clearInfo('#chat-status');
+  if(epoch===revision&&currentContact?.id===peer.id){if(kind==='text')$('#message-input').value='';if(kind==='photo')clearPendingPhoto();clearInfo('#chat-status');}
   db.functions.invoke('gunluk-private-push',{body:{recipient_id:peer.id}}).catch(()=>{});
   // let refresh run after the sending flag releases
   return true;
@@ -772,7 +917,7 @@ const CHAT_THEMES=['night','rain','paper','minimal'];
 function activePinKey(){return 'gunluk-v20-pins:'+accountId;}
 function readChatTheme(id){try{const v=localStorage.getItem('gunluk-v20-theme:'+accountId+':'+id);return CHAT_THEMES.includes(v)?v:'night';}catch{return 'night';}}
 function setChatTheme(theme,save=true){if(!CHAT_THEMES.includes(theme))theme='night';$('#conversation').dataset.theme=theme;for(const b of document.querySelectorAll('[data-theme-choice]'))b.classList.toggle('selected',b.dataset.themeChoice===theme);if(save&&currentContact)try{localStorage.setItem('gunluk-v20-theme:'+accountId+':'+currentContact.id,theme)}catch{}}
-function resetV20Chat(){endPhotoPicker();document.body.classList.remove('chat-active');clearPendingPhoto();$('#starter-sheet').classList.add('hidden');$('#starter-trigger').setAttribute('aria-expanded','false');$('#chat-theme-choices').classList.add('hidden');}
+function resetV20Chat(){closeMessageAction(false);endPhotoPicker();document.body.classList.remove('chat-active');clearPendingPhoto();$('#starter-sheet').classList.add('hidden');$('#starter-trigger').setAttribute('aria-expanded','false');$('#chat-theme-choices').classList.add('hidden');}
 async function initV20Workspace(){
  pinRotation=Number(crypto.getRandomValues(new Uint8Array(1))[0])%DEFAULT_PINS.length;
  customPins=[];
@@ -826,13 +971,35 @@ const G3_EFFECTS=[[9,'Ateş','Yanımda olsaydın uyumak zor olurdu.'],[1,'Dudak 
 const G3_CARDS=['O bakışın bütün planlarımı bozuyor.','Seni düşünmeden geçirdiğim bir an var mı acaba?','Biraz daha yakın olmanı istiyorum.','Bu gece keşke yanımda olsan.','Gülüşüne karşı koyamıyorum.','Bir öpücük borcun var.','Sana sarılmak için sabırsızlanıyorum.','Bugün aklımın en güzel yerindesin.'];
 const G3_QUESTIONS=[['Beni en çok hangi anımızda özlüyorsun?','Birlikte kusursuz bir gece nasıl olurdu?','Bende seni en çok etkileyen şey ne?'],['Beni baştan çıkarmak için tek cümle hakkın olsa ne söylerdin?','Şu an yan yana olsaydık ilk ne yapardın?','Hangi bakışıma karşı koyamıyorsun?'],['Bana söylemeye çekindiğin bir arzun var mı?','Sana en çok hangi yakınlık heyecan veriyor?','Birlikte denemek istediğin romantik bir sürpriz var mı?']];
 const starterRoot=$('#starter-sheet');
-let g3Tab='emoji',g3Level=0,g3Question=0,g32Category=0;
 const G32_CATS=[['☺','Yüz ifadeleri',0,24],['♡','Kalpler',24,36],['♨','Flört',36,48],['✦','Cesur',48,60],['☾','Romantik anlar',60,72],['ʕ•ᴥ•ʔ','Minik dostlar',72,77]];
 function g3Art(id){const e=document.createElement('span');e.className='g3-art';e.setAttribute('aria-hidden','true');if(id>=12){const n=id-12;e.classList.add('g32-art');e.style.setProperty('--g3-x',(n%12)*100/11+'%');e.style.setProperty('--g3-y',Math.floor(n/12)*100/6+'%');}else{e.style.setProperty('--g3-x',(id%4)*100/3+'%');e.style.setProperty('--g3-y',Math.floor(id/4)*50+'%');}return e;}
 function renderG3Expression(plain,root){const m=/^([\s\S]*)\n\[G3:(emoji|effect):(\d{1,2})\]$/.exec(plain);if(!m)return false;const id=Number(m[3]);if(!G3_NAMES[id])return false;const wrap=document.createElement('span');wrap.className='g3-open'+(m[2]==='effect'?' g3-effect':'');wrap.append(g3Art(id));if(m[2]==='effect'){const cap=document.createElement('span');cap.textContent=m[1];wrap.append(cap);}else{wrap.setAttribute('role','img');wrap.setAttribute('aria-label',G3_NAMES[id]);}root.replaceChildren(wrap);if(m[2]==='effect'&&id===6&&!activeOpenOwn&&navigator.vibrate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{navigator.vibrate([45,70,45])}catch{}}return true;}
 async function g3Send(label,id,type){if(!unlocked||!currentContact||sendingV20)return;const rev=epoch;try{await sendV20Message(label+'\n[G3:'+type+':'+id+']','expression');if(epoch===rev){starterRoot.classList.add('hidden');$('#starter-trigger').setAttribute('aria-expanded','false');if(type==='effect'&&$('#message-input').value.trim()===label)$('#message-input').value='';}}catch(e){if(epoch===rev)info('#chat-status','Gönderilemedi: '+err(e),true)}}
 function g3Button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;return b}
-function renderG3Drawer(){starterRoot.replaceChildren();const tabs=document.createElement('div');tabs.className='g32-tools';for(const [id,mark,label] of [['emoji','☺','İfadeler'],['effect','✧','Efektler'],['card','♡','Kartlar'],['question','?','Sorular'],['starter','✎','Başlatıcılar']]){const b=g3Button(mark,()=>{g3Tab=id;renderG3Drawer()});b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed',String(g3Tab===id));tabs.append(b)}const close=g3Button('×',()=>{starterRoot.classList.add('hidden');$('#starter-trigger').setAttribute('aria-expanded','false');});close.setAttribute('aria-label','Kapat');tabs.append(close);starterRoot.append(tabs);const caption=document.createElement('p');caption.className='g3-caption';const body=document.createElement('div');body.className=g3Tab==='emoji'?'g32-grid':'g3-actions';if(g3Tab==='emoji'){caption.hidden=true;const cats=document.createElement('div');cats.className='g32-cats';G32_CATS.forEach(([mark,label],i)=>{const b=g3Button(mark,()=>{g32Category=i;renderG3Drawer();});b.setAttribute('aria-label',label);b.title=label;b.setAttribute('aria-pressed',String(g32Category===i));cats.append(b)});starterRoot.append(cats);const [, ,first,last]=G32_CATS[g32Category];for(let n=first;n<last;n++){const id=n+12,name=G3_NAMES[id],b=g3Button('',()=>g3Send(name,id,'emoji'));b.setAttribute('aria-label',name);b.append(g3Art(id));body.append(b)}}else if(g3Tab==='effect'){caption.textContent='Efektli mesaj · Yazdığın mesaj varsa onu kullanır';for(const [id,name,msg] of G3_EFFECTS){const b=g3Button(name,()=>{const draft=$('#message-input').value.trim();g3Send(draft||msg,id,'effect')});b.prepend(g3Art(id));body.append(b)}}else if(g3Tab==='card'){caption.textContent='Bir kart seç, istersen düzenle ve gönder';for(const t of G3_CARDS)body.append(g3Button(t,()=>insertSnippet(t)))}else if(g3Tab==='question'){caption.textContent='Geceye bir soru · Her soruyu pas geçebilirsin';const levels=document.createElement('div');levels.className='g3-tabs';['Romantik','Flörtöz','Cesur'].forEach((t,i)=>{const b=g3Button(t,()=>{g3Level=i;g3Question=0;renderG3Drawer()});b.setAttribute('aria-pressed',String(i===g3Level));levels.append(b)});starterRoot.append(levels);const qs=G3_QUESTIONS[g3Level],q=qs[g3Question%qs.length];const p=document.createElement('p');p.textContent=q;p.style.gridColumn='1/-1';body.append(p,g3Button('Sonraki soru',()=>{g3Question++;renderG3Drawer()}),g3Button('Sohbete ekle',()=>insertSnippet(q)),g3Button('Tutku ruleti',()=>{g3Level=Math.floor(Math.random()*3);g3Question=Math.floor(Math.random()*3);renderG3Drawer()}))}else{caption.textContent='Sohbet başlatıcıları';for(const t of STARTER_PHRASES)body.append(g3Button(t,()=>insertSnippet(t)))}starterRoot.append(caption,body);}
+function renderG3Drawer(){
+ starterRoot.replaceChildren();starterRoot.scrollTop=0;
+ const header=document.createElement('div');header.className='g33-drawer-header';
+ const heading=document.createElement('div');heading.className='g33-drawer-heading';const title=document.createElement('strong');title.textContent='İfadeler';const close=g3Button('×',()=>{starterRoot.classList.add('hidden');$('#starter-trigger').setAttribute('aria-expanded','false');});close.className='g33-close';close.setAttribute('aria-label','Kapat');heading.append(title,close);
+ const search=document.createElement('input');search.type='search';search.className='g33-search';search.placeholder='İfade, kalp, kart ara…';search.setAttribute('aria-label','İfade ara');search.autocomplete='off';
+ const jumps=document.createElement('div');jumps.className='g33-jumps';header.append(heading,search,jumps);starterRoot.append(header);
+ const sections=document.createElement('div');sections.className='g33-sections';starterRoot.append(sections);
+ const groups=[];
+ function group(label,grid=true){
+  const section=document.createElement('section');section.className='g33-section';const h=document.createElement('h3');h.textContent=label;
+  const body=document.createElement('div');body.className=grid?'g32-grid':'g3-actions';section.append(h,body);sections.append(section);
+  const jump=g3Button(label,()=>{if(search.value){search.value='';filter();}starterRoot.scrollTo({top:Math.max(0,section.getBoundingClientRect().top-starterRoot.getBoundingClientRect().top+starterRoot.scrollTop-header.offsetHeight-5),behavior:'auto'});});
+  jumps.append(jump);groups.push({section,body,jump,label});return body;
+ }
+ for(const [,label,first,last] of G32_CATS){const root=group(label);for(let n=first;n<last;n++){const id=n+12,name=G3_NAMES[id],b=g3Button('',()=>g3Send(name,id,'emoji'));b.title=name;b.setAttribute('aria-label',name);b.dataset.search=name;b.append(g3Art(id));root.append(b);}}
+ const classic=group('Klasikler');for(let id=0;id<12;id++){const name=G3_NAMES[id],b=g3Button('',()=>g3Send(name,id,'emoji'));b.title=name;b.setAttribute('aria-label',name);b.dataset.search=name;b.append(g3Art(id));classic.append(b);}
+ const effects=group('Efektler',false);for(const [id,name,msg] of G3_EFFECTS){const b=g3Button(name,()=>{const draft=$('#message-input').value.trim();g3Send(draft||msg,id,'effect')});b.dataset.search=name+' '+msg;b.prepend(g3Art(id));effects.append(b);}
+ const cards=group('Kartlar',false);for(const t of G3_CARDS){const b=g3Button(t,()=>insertSnippet(t));b.dataset.search=t;cards.append(b);}
+ const questions=group('Sorular',false);const roulette=g3Button('✦ Rastgele soru',()=>{const all=G3_QUESTIONS.flat();insertSnippet(all[Math.floor(Math.random()*all.length)]);});roulette.dataset.search='rastgele soru tutku ruleti';questions.append(roulette);for(const qs of G3_QUESTIONS)for(const t of qs){const b=g3Button(t,()=>insertSnippet(t));b.dataset.search=t;questions.append(b);}
+ const starters=group('Başlatıcılar',false);for(const t of STARTER_PHRASES){const b=g3Button(t,()=>insertSnippet(t));b.dataset.search=t;starters.append(b);}
+ const empty=document.createElement('div');empty.className='g33-no-results hidden';empty.textContent='Eşleşen ifade bulunamadı.';sections.append(empty);
+ function filter(){const q=search.value.trim().toLocaleLowerCase('tr-TR');let count=0;for(const g of groups){let found=0;for(const btn of g.body.children){const show=!q||(g.label+' '+btn.dataset.search).toLocaleLowerCase('tr-TR').includes(q);btn.classList.toggle('hidden',!show);if(show)found++;}g.section.classList.toggle('hidden',!found);g.jump.classList.toggle('hidden',!found);count+=found;}empty.classList.toggle('hidden',count!==0);starterRoot.scrollTop=0;}
+ search.oninput=filter;
+}
 $('#starter-trigger').onclick=()=>{if(!unlocked||!currentContact)return;const show=starterRoot.classList.contains('hidden');if(show)renderG3Drawer();starterRoot.classList.toggle('hidden',!show);$('#starter-trigger').setAttribute('aria-expanded',String(show))};
 
 function clearPendingPhoto(){pendingPhoto=null;const img=$('#photo-preview-img');if(img)img.removeAttribute('src');visible('#photo-preview',false);const f=$('#photo-input');if(f)f.value='';}
@@ -894,3 +1061,4 @@ $('#people-filter').addEventListener('input',filterDisplayedContacts);
 </script>
 </body>
 </html>
+
